@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Helix Jump" />
+  <meta name="theme-color" content="#11162a" />
+  <title>Helix Jump 3D</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <!-- Full-screen WebGL 3D Canvas -->
+    <canvas id="glCanvas" class="gl-canvas" aria-label="Helix Jump 3D 遊戲畫面"></canvas>
+
+    <!-- HUD Overlay -->
+    <header class="hud">
+      <div class="hud-top">
+        <div class="score-block">
+          <div id="scoreVal" class="score-val">0</div>
+          <div class="best-row">BEST <span id="bestVal">0</span></div>
+        </div>
+
+        <div class="progress-wrap" aria-label="關卡進度">
+          <span id="lvlCur" class="lvl-badge">1</span>
+          <div class="progress-track">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+          <span id="lvlNext" class="lvl-badge next">2</span>
+        </div>
+
+        <div class="audio-controls">
+          <button id="btnMusic" class="icon-btn" type="button" aria-label="背景音樂開關" title="背景音樂">🎵</button>
+          <button id="btnSfx" class="icon-btn" type="button" aria-label="音效開關" title="音效">🔊</button>
+        </div>
+      </div>
+
+      <!-- Theme & Fireball Indicator -->
+      <div class="hud-sub">
+        <span id="themeTag" class="pill-tag">CORAL SUNSET</span>
+        <span id="fireBadge" class="fire-badge hidden">🔥 FIREBALL</span>
+      </div>
+    </header>
+
+    <!-- Dynamic Floating Callout (Combo / Smash / Perfect) -->
+    <div id="callout" class="callout" aria-live="polite"></div>
+
+    <!-- Bottom Touch Hint (auto-hides once dragging starts) -->
+    <div id="dragHint" class="drag-hint">
+      <span class="drag-arrows">‹</span>
+      <span>左右滑動旋轉螺旋塔</span>
+      <span class="drag-arrows">›</span>
+    </div>
+
+    <!-- Start / Pause / GameOver / Level Clear Overlay -->
+    <div id="overlay" class="overlay">
+      <div class="modal-card">
+        <div id="modalBadge" class="modal-badge">WEBGL 3D ARCADE</div>
+        <h1 id="modalTitle" class="modal-title">HELIX JUMP</h1>
+        <p id="modalDesc" class="modal-desc">
+          單指左右滑動旋轉 3D 螺旋高塔<br/>
+          避開警示禁區・連穿 <strong>3 層</strong>發動🔥火球爆破！
+        </p>
+
+        <div id="modalStats" class="modal-stats hidden">
+          <div class="stat-box">
+            <div class="stat-label">本局分數</div>
+            <div id="statScore" class="stat-num">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">完成進度</div>
+            <div id="statPct" class="stat-num">0%</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">最高紀錄</div>
+            <div id="statBest" class="stat-num accent">0</div>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btnPrimary" class="primary-btn" type="button">開始跳躍</button>
+          <button id="btnSecondary" class="secondary-btn hidden" type="button">從第 1 關重玩</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- WebGL Fallback Notice -->
+    <div id="webglErr" class="overlay hidden">
+      <div class="modal-card">
+        <div class="modal-badge">WEBGL 不可用</div>
+        <h2 class="modal-title">無法啟動 3D 畫面</h2>
+        <p class="modal-desc">您的瀏覽器目前未啟用 WebGL 硬體加速，請確認瀏覽器設定或改用 Safari / Chrome 開啟。</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="./audio.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>
